@@ -5993,7 +5993,10 @@ ${script}`,
     const readme = (await read('README.md')).replace(/\s+/gu, ' ');
     // And what it is checked against: the README credited pyEDFlib's C library to "the author of
     // the EDF+ specification". EDFlib is EDFbrowser's author's, the specification Kemp and Olivan's.
-    assert.doesNotMatch(readme, /author of the EDF\+? specification/u, 'the README credits EDFlib to the specification');
+    // The page itself said so too, under a check that read only the README.
+    for (const [where, text] of [['the README', readme], ['the correctness page', page]]) {
+      assert.doesNotMatch(text, /author of the EDF\+? specification/u, `${where} credits EDFlib to the specification`);
+    }
     assert.match(readme, /binding around EDFlib, the C library behind EDFbrowser/u);
     const jsx = await read('website/src/components/Landing.jsx');
     const numbers = (text, pattern) =>

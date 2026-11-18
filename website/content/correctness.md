@@ -135,7 +135,7 @@ Below is how to reproduce the pyEDFlib comparison on your own recordings.
 
 ## The cross-check against pyEDFlib
 
-pyEDFlib is the Python binding around EDFlib, the C library written by the author of the EDF+ specification. EDFbrowser uses the same library. It's the closest thing this format has to a reference implementation.
+pyEDFlib is the Python binding around EDFlib, the C library written by EDFbrowser's author. EDFbrowser uses the same library. It's the closest thing this format has to a reference implementation.
 
 On the 75 generated recordings this ships with, 16,943 sample values came out of edf2csv and out of pyEDFlib bit-for-bit identical, along with 120 annotations. Run `npm run crossvalidate` to reproduce it.
 
