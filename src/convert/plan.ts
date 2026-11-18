@@ -141,7 +141,7 @@ export interface OutputEstimate {
 
 const BOM_BYTES = Buffer.byteLength(UTF8_BOM);
 
-/** Excel and most spreadsheet tools stop at 1,048,576 rows including the header. */
+/** Excel stops at 1,048,576 rows including the header. Numbers stops sooner, at 1,000,000. */
 export const SPREADSHEET_ROW_LIMIT = 1_048_576;
 
 export function buildPlan(input: PlanInput, options: PlanOptions = {}): ConversionPlan {

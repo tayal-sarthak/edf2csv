@@ -6816,7 +6816,7 @@ ${script}`,
     // says, so calling 1,048,576 "more than Excel or Numbers can open" was silent between the two.
     for (const file of ['src/convert/plan.ts', 'website/src/components/Landing.jsx',
       ...(await readdir(path.join(ROOT, 'website/content'))).map((name) => `website/content/${name}`)]) {
-      assert.doesNotMatch(await read(file), /Excel (?:or|and) Numbers (?:can open|stop)/u, `${file} gives Numbers Excel's limit`);
+      assert.doesNotMatch(await read(file), /Excel (?:or|and) (?:Numbers|most spreadsheet tools) (?:can open|stop)|than a spreadsheet can open/u, `${file} gives Numbers Excel's limit`);
     }
     assert.match((await read('website/content/faq.md')).replace(/\s+/gu, ' '), /Numbers sooner, at 1,000,000/u);
     const work = await mkdtemp(path.join(tmpdir(), 'edf2csv-warnblock-'));
