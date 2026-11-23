@@ -1647,6 +1647,13 @@ describe('documentation and source agree on their lists', () => {
       }
     }
     assert.ok(claiming >= 5, `only ${claiming} documents claim there are no dependencies`);
+    // And what `npx` leaves behind, which three places called nothing: npm's own documentation
+    // says the package is "installed to a folder in the npm cache", and it stays there. Nothing
+    // installed globally is the true half.
+    for (const where of ['README.md', 'website/content/getting-started.md', 'website/scripts/prerender.mjs']) {
+      assert.doesNotMatch((await read(where)).replace(/\s+/gu, ' '),
+        /leaves nothing installed|nothing is permanently installed|no permanent install/u, `${where} says npx installs nothing`);
+    }
 
     /*
       And the two claims in the same sentence that are about the code rather than the manifest.

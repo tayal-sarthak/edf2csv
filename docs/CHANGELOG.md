@@ -8,6 +8,24 @@ question until 0.6 reached 149 — at which point "0.6.149" tells a reader nothi
 sorting a list of them by eye stops working. Two digits is a number people can compare; three is a
 serial. A roll is not a claim that anything broke.
 
+## 0.10.94
+
+### what npx leaves behind
+
+Nothing converts differently. Three sentences said running edf2csv through `npx` installs
+nothing, and npm says otherwise.
+
+- **`npx` was said to leave nothing installed.** getting-started said `npx` "leaves nothing
+  installed", the README "nothing is permanently installed", and llms.txt "no permanent install".
+  npm's own documentation for `npm exec` says the requested packages "are installed to a folder in
+  the npm cache", and they stay there: the cache on the machine this was written on still held
+  edf2csv 0.2.5, 0.2.22 and 0.7.60 from `npx` runs months earlier. What is true is that nothing is
+  installed globally, and that is what the three say now.
+
+Checked: npm's `npm exec` page for what it does with a package; `~/.npm/_npx` for the copies
+earlier runs left; the built llms.txt carrying the new line. The new check was run against each of
+the three sentences before it and failed on every one.
+
 ## 0.10.93
 
 ### what the project said about Numbers, the licence and the specification

@@ -20,7 +20,7 @@ node --version
 
 ## Running it
 
-The quickest route is `npx`, which fetches the tool on demand and leaves nothing installed:
+The quickest route is `npx`, which fetches the tool on demand into npm's cache, with nothing installed globally:
 
 ```bash
 npx edf2csv recording.edf

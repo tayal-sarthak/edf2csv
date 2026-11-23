@@ -9,7 +9,7 @@ npx edf2csv recording.edf
 ```
 
 You get a `recording_csv/` folder that opens in pandas, R, MATLAB or Excel. Nothing
-is uploaded, nothing is permanently installed, and the recorded values aren't
+is uploaded, nothing is installed globally, and the recorded values aren't
 changed.
 
 Full documentation: **[edf2csv.vercel.app](https://edf2csv.vercel.app)**

@@ -716,7 +716,7 @@ function llmsTxt(docs) {
 
 > Command-line converter from EDF, EDF+ and BDF biosignal recordings (EEG, sleep, ECG, EMG) to CSV. Runs locally with no network access, streams so memory does not grow with recording length, and never resamples channels or alters units.
 
-Install and run with no permanent install:
+Run it with no global install:
 
 \`\`\`bash
 npx edf2csv recording.edf
