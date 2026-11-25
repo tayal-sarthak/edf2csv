@@ -1679,6 +1679,12 @@ describe('EDF+ annotations', () => {
     assert.equal(raised.length, 5, JSON.stringify(codes(file)));
     assert.equal(file.header.signals[0]?.label, '=1+1', 'the field is written through unchanged');
     assert.equal(file.header.signals[4]?.label, '-100', 'and so is the one nothing was said about');
+    // The code's published comment names every sign this flags, `-` included, which it left out.
+    const doc = /\/\*\*((?:(?!\*\/)[\s\S])*)\*\/\s*\| 'FORMULA_LABEL'/u
+      .exec(await readFile(new URL('../src/edf/errors.ts', import.meta.url), 'utf8'));
+    for (const sign of ['=', '@', '+', '-']) {
+      assert.ok(doc?.[1].includes(`\`${sign}\``), `FORMULA_LABEL's comment omits ${sign}`);
+    }
 
     // An ordinary recording never raises it.
     const fine = await load('tiny.edf');
