@@ -2919,6 +2919,8 @@ describe('formatting a byte size', () => {
       /counts in powers of 1024 while writing `KB`, `MB`, `GB` and `TB`/u,
       'the reference does not say which convention the printed sizes use',
     );
+    // Finder and GNOME Files count in powers of 1000; "most file managers" was not true of either.
+    assert.doesNotMatch(reference, /most file managers/u, 'the reference gives file managers the base this uses');
 
     /*
       And no size at all prints a figure that belongs to the unit above it, except at the top
