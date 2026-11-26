@@ -469,7 +469,7 @@ interface ConvertOptions {
 
   // output
   outputDir?: string;             // defaults to defaultOutputDir(inputPath)
-  force?: boolean;                // overwrite an existing output directory
+  force?: boolean;                // write into an existing output directory
   checksum?: boolean;             // record a SHA-256 of the input in metadata.json
   toStdout?: boolean;             // stream the single table to stdout, write no files
   onProgress?: (progress: ConversionProgress) => void;
@@ -613,7 +613,7 @@ try {
   await convert('/data/recordings/sleep-study.edf', { outputDir: '/data/exports/run-1' });
 } catch (error) {
   if (error instanceof ConversionError && error.code === 'OUTPUT_EXISTS') {
-    console.error('already converted; pass force: true to replace it');
+    console.error('already converted; pass force: true to write into it');
   } else if (error instanceof EdfError) {
     console.error(`${error.code}: ${error.message}`);
     if (error.hint) console.error(error.hint);

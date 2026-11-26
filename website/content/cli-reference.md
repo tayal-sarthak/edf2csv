@@ -168,7 +168,7 @@ warning: signals_128hz.csv, signals_1hz.csv, signals_256hz.csv are left over fro
          get mixed up.
 ```
 
-If the destination path exists but is a regular file rather than a directory, that's an error with its own message. `--force` means "replace my previous output", not "write into whatever this happens to be".
+If the destination path exists but is a regular file rather than a directory, that's an error with its own message. `--force` means "write into a directory that already exists", not "write into whatever this happens to be".
 
 ## -i, --info
 

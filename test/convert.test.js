@@ -5105,6 +5105,13 @@ describe('converting', () => {
         return true;
       },
     );
+
+    // And everywhere else the option is described: on hover, on the API page and in the guides.
+    for (const file of ['src/convert/run.ts', 'api.md', 'getting-started.md', 'output-files.md',
+      'faq.md', 'cli-reference.md']) {
+      const text = await readFile(path.join(FIXTURES, '../../..', file.endsWith('.md') ? `website/content/${file}` : file), 'utf8');
+      assert.doesNotMatch(text, /overwrite (?:an existing output directory|the previous output)|(?<!")Pass `--force` to overwrite|force: true to replace|replace my previous output/iu, file);
+    }
   });
 
   it('recognises every rate-group name it can write as its own output', async () => {

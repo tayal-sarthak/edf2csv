@@ -49,7 +49,7 @@ Which of these appear is governed by four rules:
 - `channels.csv` and `metadata.json` are always written, including under `--annotations-only`.
 
 If the output directory already exists, the conversion stops with exit code 1 and writes nothing.
-Pass `--force` to overwrite, or `--out` to choose somewhere else.
+Pass `--force` to write into it anyway, or `--out` to choose somewhere else.
 
 ## The CSV dialect
 

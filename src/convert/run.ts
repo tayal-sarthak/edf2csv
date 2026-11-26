@@ -88,7 +88,7 @@ export interface ConvertOptions extends PlanOptions {
    * `sleep-study_csv`, not `sleep-study`.
    */
   outputDir?: string | undefined;
-  /** Overwrite an existing output directory. */
+  /** Write into an existing output directory, leaving whatever else it holds. */
   force?: boolean | undefined;
   /** Record a SHA-256 of the input in metadata.json. Costs one extra read of the file. */
   checksum?: boolean | undefined;
@@ -598,7 +598,7 @@ async function prepareOutputDir(dir: string, force: boolean): Promise<void> {
   if (!claimed) {
     const existing = await stat(dir).catch(() => null);
 
-    // --force means "replace my previous output", not "write output files into
+    // --force means "write into a directory that already exists", not "write output files into
     // whatever this happens to be". Pointing it at a regular file needs saying so.
     if (existing && !existing.isDirectory()) {
       throw new ConversionError(

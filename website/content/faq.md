@@ -128,7 +128,7 @@ error: "sleep-study_csv" already exists.
 That's exit code 1, and nothing on disk has changed. Pick one:
 
 ```bash
-edf2csv sleep-study.edf --force            # overwrite the previous output
+edf2csv sleep-study.edf --force            # write into it anyway
 edf2csv sleep-study.edf --out ./run-2      # write somewhere else
 ```
 
