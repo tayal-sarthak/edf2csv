@@ -98,8 +98,8 @@ Convert a window small enough to open:
 edf2csv sleep-study.edf --start 22m --duration 30s --out ./excerpt
 ```
 
-Or read the full file with something that has no row limit. All the output uses plain RFC 4180
-CSV with a single header row, so no dialect arguments are needed:
+Or read the full file with something that has no row limit. All the output is plain CSV, quoted
+as RFC 4180 quotes it, with a single header row, so no dialect arguments are needed:
 
 ```python
 import pandas as pd

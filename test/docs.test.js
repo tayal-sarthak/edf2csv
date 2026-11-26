@@ -6819,6 +6819,9 @@ ${script}`,
       assert.doesNotMatch(await read(file), /Excel (?:or|and) (?:Numbers|most spreadsheet tools) (?:can open|stop)|than a spreadsheet can open/u, `${file} gives Numbers Excel's limit`);
     }
     assert.match((await read('website/content/faq.md')).replace(/\s+/gu, ' '), /Numbers sooner, at 1,000,000/u);
+    // And what it says the files are. RFC 4180 ends each record with CRLF and these end with LF.
+    assert.match(await read('website/content/output-files.md'), /^\| Line ending \| LF /mu);
+    assert.doesNotMatch((await read('website/content/faq.md')).replace(/\s+/gu, ' '), /RFC 4180 CSV/u, 'the FAQ calls LF output RFC 4180 CSV');
     const work = await mkdtemp(path.join(tmpdir(), 'edf2csv-warnblock-'));
     const shown = [];
     try {
