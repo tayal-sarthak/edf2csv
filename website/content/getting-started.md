@@ -235,7 +235,7 @@ neither.
 
 Excel on Windows reads a CSV with no byte order mark in the system code page rather than as UTF-8,
 so `µV` — one character, two bytes of UTF-8 — arrives as `Âµ` in the unit column and in any accented
-patient or channel text. [`--bom`](/docs/cli-reference#--bom) writes the mark that tells it
+channel or annotation text. [`--bom`](/docs/cli-reference#--bom) writes the mark that tells it
 otherwise:
 
 ```bash

@@ -5425,6 +5425,9 @@ describe('--bom', () => {
 
     const units = await readFile(path.join(bomDir, 'channels.csv'), 'utf8');
     assert.ok(units.includes('µV'), 'the unit survives as itself either way');
+    // The patient field reaches metadata.json and no CSV, so it is not text the mark is for.
+    const guide = await readFile(path.join(ROOT, 'website/content/getting-started.md'), 'utf8');
+    assert.doesNotMatch(guide.replace(/\s+/gu, ' '), /accented patient/u, 'getting-started puts patient text in a CSV');
   });
 
   it('puts the mark inside the compressed stream, and counts it in the estimate', async () => {
