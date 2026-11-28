@@ -8,6 +8,52 @@ question until 0.6 reached 149 — at which point "0.6.149" tells a reader nothi
 sorting a list of them by eye stops working. Two digits is a number people can compare; three is a
 serial. A roll is not a claim that anything broke.
 
+## 0.10.95
+
+### what the copies still said, and two facts about other programs
+
+Nothing converts differently. Seven things the project said about itself or about other
+programs were wrong: five where an earlier fix or the reference pages had it right and a copy
+nothing compared did not, and two about the world outside the project.
+
+- **The correctness page credited EDFlib to the author of the EDF+ specification.** 0.10.92 fixed
+  the README's version of this sentence and added a check for it. That check read the correctness
+  page into a variable and only ever tested the README. EDFlib is by EDFbrowser's author; the
+  specification is Kemp and Olivan's. The check now reads both.
+- **Two places still described the row limit as every spreadsheet's.** 0.10.93 made the warning
+  name only Excel, because Numbers stops at 1,000,000 rows. The exported `SPREADSHEET_ROW_LIMIT`'s
+  tooltip still said "Excel and most spreadsheet tools stop at 1,048,576". The reference said
+  `exceeds_spreadsheet_limit` is true when a file has "more rows than a spreadsheet can open". A
+  file of 1,000,500 rows is one Numbers refuses and the boolean calls openable. Both name Excel now.
+- **`FORMULA_LABEL`'s published comment listed `=`, `+` and `@`.** The check also flags a leading
+  `-`, and lets `+` and `-` through when what follows is simply a number. The warnings page and
+  SECURITY.md both describe that rule, and the comment a TypeScript editor shows on hover now does
+  too.
+- **The reference said "most file managers" count sizes in powers of 1024.** Apple's support pages
+  say macOS reports sizes in powers of 1000, and GNOME Files does the same. So a recording `--info`
+  calls 40.4 MB shows as 42.4 MB in the Finder window beside it. The sentence names `ls -lh` alone
+  and says what Finder shows.
+- **The FAQ called the output "plain RFC 4180 CSV".** RFC 4180 ends every record with CRLF, and
+  these files end their lines with LF, as the dialect table on output-files says. The quoting is
+  RFC 4180's and the FAQ now says only that.
+- **Eight places said `--force` overwrites or replaces the previous output.** That claim was taken
+  out of the refusal's hint at 0.8.83. `--force` writes into the directory and leaves every file
+  this run does not write, which is why `STALE_OUTPUT` exists. The claim remained in the option's
+  tooltip, api.md (twice), getting-started, output-files, the FAQ, a reference sentence, and the
+  `run.ts` comment that sentence was copied from. getting-started added that this way "a new
+  conversion never mixes into an old one", which is the outcome `--force` allows.
+- **getting-started said Excel garbles accented patient text without `--bom`.** The patient field
+  goes to `metadata.json`, which never gets a mark and which Excel does not open. It reaches no
+  CSV, as the FAQ says. The text the mark is for is in the channel fields and the annotations.
+
+Checked: Apple's support article on how macOS measures storage, and GNOME's reports on Files'
+units; RFC 4180's line-break rule; a converted directory for carriage returns (none); MNE's EDF
+reader for any warning on mixed rates or EDF+D gaps (none apart from one about partial reads with
+`preload=False`, which leaves the sampling-rates page right); EDFbrowser's repository for EDFlib
+(it ships `edflib.c`). Each new check was run against the text it replaces and failed by name,
+and the `--force` check failed on each of the six files separately. It also found the `run.ts`
+comment, which the first search had missed.
+
 ## 0.10.94
 
 ### what npx leaves behind
