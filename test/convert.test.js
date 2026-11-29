@@ -3201,6 +3201,9 @@ describe('the time column', () => {
       assert.equal(format(start, 1), fixed(start + 1 / 4, 3));
       assert.ok(!/e/iu.test(format(start, 1)), `exponent notation in ${format(start, 1)}`);
     }
+    // Not NaN: pandas keeps "1e+21.000" as text, and the column it sits in stops being numeric.
+    const why = (await readFile(new URL('../src/format/number.ts', import.meta.url), 'utf8')).replace(/\s+/gu, ' ');
+    assert.doesNotMatch(why, /pandas[^.:]{0,40} as NaN/u, 'number.ts says pandas reads "1e+21.000" as NaN');
   });
 
   it('shares one offset cache across every table in a conversion', async () => {
