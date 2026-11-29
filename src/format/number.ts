@@ -100,8 +100,8 @@ export function fixed(value: number, decimals: number): string {
  * annotations.csv wrote its `onset_s` and `duration_s` through it. An EDF+ TAL states its
  * onset as ordinary decimal text, so a file saying `+0.0000001` came back as `1e-7` in a
  * column whose every other cell is a plain decimal, beside a `time_s` the documentation says
- * it "joins directly" with. It does not: pandas reads the column as object rather than
- * float64 once one cell is exponent text, and a `merge` on it matches nothing.
+ * it "joins directly" with. pandas reads `1e-7` as a number all the same, but `sort -n`
+ * reads it as 1 and sorts it after an onset of 0.5.
  *
  * `fixed` cannot answer this. It needs a decimal count, and these two columns are documented
  * as carrying "their natural numeric form ... without padding to a fixed decimal count" —

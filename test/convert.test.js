@@ -4458,8 +4458,8 @@ describe('converting', () => {
     /*
       An EDF+ onset is decimal text, and `String()` is not: it switches to exponent notation
       below 1e-6 and above 1e21, so a TAL written `+0.0000001` came back as `1e-7` in a
-      column documented as joining directly with `time_s`. One exponent cell makes pandas
-      read the whole column as object rather than float64, and the join matches nothing.
+      column documented as joining directly with `time_s`. pandas reads it as a number all
+      the same, but `sort -n` reads it as 1 and sorts it after an onset of 0.5.
     */
     const scratch = await mkdtemp(path.join(tmpdir(), 'edf2csv-onset-'));
     temporaries.push(scratch);
@@ -4500,6 +4500,11 @@ describe('converting', () => {
       rows.map((row) => row.split(',')[0]),
       ['0.0000001', '0.0000005', '1000000000000000000000'],
     );
+    // pandas reads exponent text as float64, so the reason given for this cannot be pandas.
+    for (const file of ['../src/format/number.ts', './convert.test.js']) {
+      const reason = (await readFile(new URL(file, import.meta.url), 'utf8')).replace(/\s+/gu, ' ');
+      assert.doesNotMatch(reason, /pandas reads? the (?:whole )?column as objec[t]/u, `${file} says pandas reads 1e-7 as text`);
+    }
   });
 
   it('reads timekeeping from an annotation channel that has room for it', async () => {
