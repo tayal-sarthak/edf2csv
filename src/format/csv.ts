@@ -27,7 +27,7 @@ const NEEDS_QUOTING = /[",\r\n]/u;
  * UTF-8, so `µV` — two bytes of UTF-8 for one character — shows up as `Âµ`. The mark tells
  * it the file is UTF-8.
  *
- * Opt-in because it is not free. pandas strips it either engine (checked against 3.0.5),
+ * Opt-in because it is not free. pandas strips it in all three engines (checked against 3.1.2),
  * but Python's own `csv.reader` over a plain `open()` does not, and neither does
  * `fs.readFileSync(path, 'utf8')`: the first column name comes back as `\ufefftime_s`, and
  * a lookup of `time_s` misses. Readers that want it gone ask for `utf-8-sig`.

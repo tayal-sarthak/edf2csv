@@ -5428,6 +5428,10 @@ describe('--bom', () => {
     // The patient field reaches metadata.json and no CSV, so it is not text the mark is for.
     const guide = await readFile(path.join(ROOT, 'website/content/getting-started.md'), 'utf8');
     assert.doesNotMatch(guide.replace(/\s+/gu, ' '), /accented patient/u, 'getting-started puts patient text in a CSV');
+    // pandas reads CSV with three engines, c, python and pyarrow, and all three strip the mark.
+    for (const file of ['src/format/csv.ts', 'src/convert/run.ts', 'website/content/cli-reference.md', 'website/content/output-files.md']) {
+      assert.doesNotMatch(await readFile(path.join(ROOT, file), 'utf8'), /either\s+engine/u, `${file} gives pandas two engines`);
+    }
   });
 
   it('puts the mark inside the compressed stream, and counts it in the estimate', async () => {

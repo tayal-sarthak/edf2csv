@@ -555,8 +555,8 @@ warning: The input changed while it was being converted, so this output covers t
   directory begins with a UTF-8 byte order mark. Recorded for the same reason `layout` is:
   nothing else here shows it. `--gzip` names itself in `files`, where the entries end `.csv.gz`;
   the mark is three bytes at the front of a file and leaves no other trace. It is also the one
-  that decides whether reading the table back works — pandas strips it either engine, and
-  Python's own `csv.reader` over a plain `open()` does not, nor does `fs.readFileSync(path,
+  that decides whether reading the table back works — pandas strips it in all three engines,
+  and Python's own `csv.reader` over a plain `open()` does not, nor does `fs.readFileSync(path,
   'utf8')`, so the first column name comes back as `\ufefftime_s` and a lookup of `time_s`
   misses. Readers that want it gone ask for `utf-8-sig`.
 - `rate_groups` records the grouping decision: for each group, the file it was written to, its

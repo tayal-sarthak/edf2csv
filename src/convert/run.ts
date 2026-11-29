@@ -2973,8 +2973,8 @@ async function writeMetadata(
         nothing else in the archive distinguishes them". `--gzip` distinguishes itself: the
         names in `files` end `.csv.gz`. `--bom` puts three bytes in front of every CSV and
         leaves no other trace — and it is the option that decides whether reading the table
-        back works. `csv.ts` sets out why: pandas strips the mark either engine, and Python's
-        own `csv.reader` over a plain `open()` does not, nor does `readFileSync(path,
+        back works. `csv.ts` sets out why: pandas strips the mark in all three engines, and
+        Python's own `csv.reader` over a plain `open()` does not, nor does `readFileSync(path,
         'utf8')`, so the first column name comes back as `\ufefftime_s` and a lookup of
         `time_s` misses. A pipeline reading this document to find out how to open the files
         could not find out the one thing that changes the answer.
