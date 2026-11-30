@@ -1685,6 +1685,11 @@ describe('EDF+ annotations', () => {
     for (const sign of ['=', '@', '+', '-']) {
       assert.ok(doc?.[1].includes(`\`${sign}\``), `FORMULA_LABEL's comment omits ${sign}`);
     }
+    // So do its copies, which named `=`, `+` and `@` alone, and getting-started the label and unit alone.
+    for (const file of ['../src/edf/header.ts', '../website/content/getting-started.md', '../website/content/output-files.md']) {
+      const text = (await readFile(new URL(file, import.meta.url), 'utf8')).replace(/\s+/gu, ' ');
+      assert.doesNotMatch(text, /`=`, `\+`,? (?:or|and) `@`|label or unit starts with/u, `${file} misstates what FORMULA_LABEL flags`);
+    }
 
     // An ordinary recording never raises it.
     const fine = await load('tiny.edf');

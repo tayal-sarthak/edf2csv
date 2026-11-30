@@ -248,9 +248,10 @@ so a lookup of `time_s` misses. pandas strips it either way. Use it when the des
 leave it off when the destination is code.
 
 And if the conversion raised [`FORMULA_LABEL`](/docs/warnings-and-errors#formula_label), a channel's
-label or unit starts with `=`, `+` or `@`, which a spreadsheet runs as a formula rather than showing
-as text. Open that one through the import path instead — Data → From Text/CSV in Excel with the
-column set to Text — or read it with pandas or R, which evaluate nothing.
+header field or an annotation starts with `=` or `@`, or with `+` or `-` and then anything but a
+number, which a spreadsheet runs as a formula rather than showing as text. Open that one through
+the import path instead — Data → From Text/CSV in Excel with the column set to Text — or read it
+with pandas or R, which evaluate nothing.
 
 ## Where to go next
 

@@ -820,9 +820,9 @@ export function parseHeader(buf: Uint8Array, fileSize: number): EdfHeaderInfo {
       /*
         Header text a spreadsheet will run rather than read.
 
-        The same four free-text fields, asked a different question. `=`, `+` and `@` start a
-        formula in Excel, LibreOffice and Sheets no matter which file the cell came from, and
-        these fields land in a CSV header row and in channels.csv verbatim — so a channel
+        The same four free-text fields, asked a different question. `=` and `@` start a formula in
+        Excel, LibreOffice and Sheets from any file, as do `+` and `-` before anything but a number,
+        and these fields land in a CSV header row and in channels.csv verbatim — so a channel
         labelled `=1+1` opens as a column headed 2, and `=HYPERLINK(...)` opens as a link
         nobody in the reading chain wrote. SECURITY.md already calls these fields
         attacker-controlled because they reach filenames; this is where they reach a program
