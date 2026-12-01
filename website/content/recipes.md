@@ -514,7 +514,7 @@ duckdb -c "
   ) TO 'excerpt.csv' (HEADER, DELIMITER ',')"
 ```
 
-Rate groups can be joined the same way pandas does it, with `ASOF JOIN` (DuckDB 0.9 or newer):
+Rate groups can be joined the same way pandas does it, with `ASOF JOIN` (DuckDB 0.8 or newer):
 
 ```sql
 SELECT f.time_s, f."EEG Fpz-Cz", s."Temp rectal"

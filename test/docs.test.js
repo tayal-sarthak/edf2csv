@@ -7547,6 +7547,8 @@ ${script}`,
       );
     }
     assert.ok(checked >= 10, `expected the pages to name these files, found ${checked}`);
+    // The DuckDB snippets' floor: ASOF JOIN shipped in 0.8.0, #6719 in its release notes, not 0.9.
+    assert.match(await read('website/content/recipes.md'), /`ASOF JOIN` \(DuckDB 0\.8 or newer\)/u);
   });
 
   it('quotes the out-of-order and overlap warnings as they are actually printed', async () => {
