@@ -482,7 +482,7 @@ reader = pd.read_csv(
 )
 ```
 
-Keep `time_s` as float64. A recording eight hours long reaches times near 28,800 s, and float32 can't hold that with 8 decimal places.
+Keep `time_s` as float64. A recording eight hours long reaches times near 28,800 s, and float32 can't hold that to the 3 decimal places it is written with — its step there is 1/512 s.
 
 ## Query the CSV directly with DuckDB
 

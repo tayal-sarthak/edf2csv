@@ -7508,12 +7508,14 @@ ${script}`,
     */
     const work = await mkdtemp(path.join(tmpdir(), 'edf2csv-outputs-'));
     let written;
+    let places;
     try {
       const { writeSleepStudy } = await import(path.join(ROOT, 'test/fixtures/sleep-study.mjs'));
       const input = writeSleepStudy(path.join(work, 'sleep-study.edf'));
       const out = path.join(work, 'out');
       await run(process.execPath, [CLI, input, '--out', out, '--duration', '1', '--quiet']);
       written = new Set(await readdir(out));
+      places = /\n\d+\.(\d+),/u.exec(await readFile(path.join(out, 'signals_100hz.csv'), 'utf8'))?.[1].length;
     } finally {
       await rm(work, { recursive: true, force: true });
     }
@@ -7549,6 +7551,8 @@ ${script}`,
     assert.ok(checked >= 10, `expected the pages to name these files, found ${checked}`);
     // The DuckDB snippets' floor: ASOF JOIN shipped in 0.8.0, #6719 in its release notes, not 0.9.
     assert.match(await read('website/content/recipes.md'), /`ASOF JOIN` \(DuckDB 0\.8 or newer\)/u);
+    // And the time column the chunked recipe tells float32 to stay off, which had 256 Hz's eight places.
+    assert.match((await read('website/content/recipes.md')).replace(/\s+/gu, ' '), new RegExp(`can't hold that to the ${places} decimal places`, 'u'));
   });
 
   it('quotes the out-of-order and overlap warnings as they are actually printed', async () => {
