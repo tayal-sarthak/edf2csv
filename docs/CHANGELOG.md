@@ -8,6 +8,46 @@ question until 0.6 reached 149 — at which point "0.6.149" tells a reader nothi
 sorting a list of them by eye stops working. Two digits is a number people can compare; three is a
 serial. A roll is not a claim that anything broke.
 
+## 0.10.96
+
+### what pandas, DuckDB and float32 really do
+
+Nothing converts differently. Six things the project said about pandas, DuckDB, float32 and its
+own warning were wrong. Four were tested against pandas itself, one against DuckDB's release
+notes, and one against what a conversion writes.
+
+- **Four places said pandas strips the byte order mark "either engine".** pandas reads CSV with
+  three engines, c, python and pyarrow, and all three strip it: checked against pandas 3.1.2 with
+  pyarrow 26. `csv.ts`, the `run.ts` comment beside `bom`, the `--bom` reference and
+  output-files now say all three.
+- **The `plain()` comment said one exponent cell makes pandas read the onset column as `object`,
+  so a merge on it matches nothing.** pandas reads `1e-7` as float64 in every engine, and the
+  merge matches. The 0.7.93 fix that writes onsets as plain decimals stands, for a different
+  reason: `sort -n` reads `1e-7` as 1 and sorts it after an onset of 0.5. The test beside it
+  gave the same wrong reason, and both now give the right one. 0.7.93's changelog entry is left
+  as it was written.
+- **The time column's comment said pandas and R read "1e+21.000" as NaN.** pandas keeps it as
+  text, and the column holding it stops being numeric. On a long file the default engine gives
+  floats up to that cell and strings after it, with a `DtypeWarning`. The python and pyarrow
+  engines give strings throughout. No engine gave NaN.
+- **Three copies of `FORMULA_LABEL`'s rule still named `=`, `+` and `@` alone.** These were
+  getting-started, output-files' `description` row and the comment above the check, which
+  0.10.95 did not reach when it fixed the code's own comment. They now name `-` as well, and
+  say `+` and `-` count only before something other than a number. getting-started also said
+  the warning is about a channel's label or unit. It reads all four header fields and
+  annotation descriptions.
+- **The DuckDB recipe said `ASOF JOIN` needs DuckDB 0.9 or newer.** It shipped in 0.8.0: the
+  release notes list it as #6719, and the 0.8.0 announcement shows the same `ON a.ts >= b.ts`
+  form the recipe uses. Nothing else in that snippet needs more than 0.8.
+- **The chunked recipe said float32 can't hold `time_s` "with 8 decimal places".** Eight is the
+  256 Hz table's count. 0.5.117 moved the recipe onto the 100 Hz table, which is written to 3,
+  and the 8 stayed. float32's step near 28,800 s is 1/512 s, so it cannot hold those three
+  either: `28800.010` reads back as `28800.009765625`. The check takes the count from a real
+  conversion rather than from the table.
+
+Each new check was run against the text it replaces and failed by name. The `--bom` and
+`FORMULA_LABEL` checks failed on each of their files separately.
+
 ## 0.10.95
 
 ### what the copies still said, and two facts about other programs
