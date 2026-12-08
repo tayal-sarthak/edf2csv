@@ -45,7 +45,7 @@ export type DiagnosticCode =
   /**
    * Header text that a spreadsheet will run instead of read.
    *
-   * Excel, LibreOffice and Google Sheets treat a cell beginning `=` or `@` as a formula, and one
+   * Excel and Google Sheets treat a cell beginning `=` or `@` as a formula, and one
    * beginning `+` or `-` unless what follows is simply a number, whatever file it arrived in.
    * EDF labels, units, transducer and prefiltering fields are
    * free text out of the header, and this tool writes them through unchanged on purpose — so

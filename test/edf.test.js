@@ -1619,8 +1619,8 @@ describe('EDF+ annotations', () => {
 
   it('says when header text will be run by a spreadsheet rather than read', async () => {
     /*
-      `=`, `+` and `@` start a formula in Excel, LibreOffice and Sheets whatever file the cell
-      came from, and all four free-text header fields are written through verbatim into a CSV
+      `=`, `+` and `@` start a formula in Excel and Sheets whatever file the cell came from,
+      and all four free-text header fields are written through verbatim into a CSV
       header row and into channels.csv. A channel labelled `=1+1` opens as a column headed 2.
 
       And `-`, which this left out with the reason written on the warnings page: "a lone `-` is
@@ -1689,6 +1689,11 @@ describe('EDF+ annotations', () => {
     for (const file of ['../src/edf/header.ts', '../website/content/getting-started.md', '../website/content/output-files.md']) {
       const text = (await readFile(new URL(file, import.meta.url), 'utf8')).replace(/\s+/gu, ' ');
       assert.doesNotMatch(text, /`=`, `\+`,? (?:or|and) `@`|label or unit starts with/u, `${file} misstates what FORMULA_LABEL flags`);
+    }
+    // LibreOffice opens a CSV with "Evaluate formulas" off, since 7.3 (tdf#114878), so it is not one that runs them.
+    for (const file of ['../src/edf/header.ts', '../src/convert/run.ts', '../src/edf/errors.ts', './edf.test.js', '../website/content/warnings-and-errors.md']) {
+      const text = (await readFile(new URL(file, import.meta.url), 'utf8')).replace(/\s+/gu, ' ');
+      assert.doesNotMatch(text, /Excel, LibreOffice and (?:Google )?Sheets/u, `${file} says LibreOffice runs a CSV's formulas`);
     }
 
     // An ordinary recording never raises it.

@@ -1556,8 +1556,8 @@ export function descriptionDiagnostics(
       severity: 'warning',
       message:
         `${counted(formulaic.length, 'annotation')} ${one ? 'has a description' : 'have descriptions'} ` +
-        `starting with ${shown}, which Excel, LibreOffice and Google Sheets read as the start ` +
-        `of a formula rather than as text.`,
+        `starting with ${shown}, which Excel and Google Sheets read as the start of a ` +
+        `formula rather than as text.`,
       hint:
         `The text is written to ${eventsFile} exactly as the file has it, so the cell is ` +
         'what the recording says. Open the CSV with pandas or R, or import it into the ' +
