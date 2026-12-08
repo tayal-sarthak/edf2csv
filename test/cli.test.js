@@ -5495,6 +5495,9 @@ describe('--gzip', () => {
     // channels.csv is the one file that legitimately differs: it names the outputs.
     const channels = gunzipSync(await readFile(path.join(zipDir, 'channels.csv.gz'))).toString('utf8');
     assert.match(channels, /signals\.csv\.gz/u, 'channels.csv must name the file that was written');
+    // pandas finds the codec by the extension; R's file() and readr's vroom read the first bytes.
+    const reference = (await readFile(path.join(ROOT, 'website/content/cli-reference.md'), 'utf8')).replace(/\s+/gu, ' ');
+    assert.doesNotMatch(reference, /`readr::read_csv` do the same/u, 'the reference gives R the way pandas finds the codec');
   });
 
   it('reports the compressed names, and the estimate as a pre-compression size', async () => {

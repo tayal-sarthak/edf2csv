@@ -703,7 +703,7 @@ import pandas as pd
 signals = pd.read_csv('converted/signals.csv.gz')
 ```
 
-R's `read.csv` and `readr::read_csv` do the same. DuckDB reads it with `read_csv('converted/signals.csv.gz')`.
+R's `read.csv` and `readr::read_csv` read it too, though both go by the file's first bytes rather than its extension. DuckDB reads it with `read_csv('converted/signals.csv.gz')`.
 
 `--gzip` combines with `--stdout` to compress the stream:
 
