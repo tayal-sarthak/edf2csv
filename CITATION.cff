@@ -16,8 +16,8 @@ authors:
 repository-code: https://github.com/tayal-sarthak/edf2csv
 url: https://edf2csv.vercel.app
 license: MIT
-version: 0.10.96
-date-released: 2026-12-04
+version: 0.10.97
+date-released: 2026-12-07
 keywords:
   - EDF
   - European Data Format

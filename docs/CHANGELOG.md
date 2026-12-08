@@ -8,6 +8,31 @@ question until 0.6 reached 149 — at which point "0.6.149" tells a reader nothi
 sorting a list of them by eye stops working. Two digits is a number people can compare; three is a
 serial. A roll is not a claim that anything broke.
 
+## 0.10.97
+
+### LibreOffice leaves a CSV's formulas as text, and R reads gzip by its first bytes
+
+The formula warning's wording changes; nothing converts differently. Two things the project
+said about other programs were wrong, and each was checked against that program's own source.
+
+- **`FORMULA_LABEL` named LibreOffice among the programs that run a CSV's formulas.** Since 7.3
+  (tdf#114878), LibreOffice opens a CSV with its import dialog's "Evaluate formulas" box off,
+  so `=1+1` shows as the text `=1+1`. Its configuration schema sets `CSVImport/EvaluateFormulas`
+  to false, and the dialog turns it on only for paste and Text to Columns. Both warnings now
+  name Excel and Google Sheets. So do the code's comment, the comment above the check and the
+  warnings page, which says when LibreOffice will evaluate them. The page's quote of the
+  annotation warning also put the hint's last line at 81 columns, where the tool wraps at 80,
+  and it now shows what is printed.
+- **The `--gzip` reference said R's `read.csv` and `readr::read_csv` "do the same" as pandas,
+  which infers the codec from the extension.** R's `file()` determines compression "from the
+  first few bytes of the file", by its own documentation. readr reads through vroom, whose
+  `detect_compression` looks for gzip's `1f 8b` before it falls back to the name. pandas
+  alone goes by the extension, and fails with a `UnicodeDecodeError` on a gzip stream saved
+  as `.csv`. The sentence now says both R readers go by the first bytes.
+
+Each new check was run against the text it replaces and failed by name. The LibreOffice check
+failed on each of its five files separately.
+
 ## 0.10.96
 
 ### what pandas, DuckDB and float32 really do
