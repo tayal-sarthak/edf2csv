@@ -714,7 +714,7 @@ ${urls
 function llmsTxt(docs) {
   return `# edf2csv ${TOOL_VERSION}
 
-> Command-line converter from EDF, EDF+ and BDF biosignal recordings (EEG, sleep, ECG, EMG) to CSV. Runs locally with no network access, streams so memory does not grow with recording length, and never resamples channels or alters units.
+> Command-line converter from EDF, EDF+ and BDF biosignal recordings (EEG, sleep, ECG, EMG) to CSV. It runs locally with no network access. It streams the recording, so memory use does not grow with its length. It never resamples channels or converts units.
 
 Run it with no global install:
 
@@ -722,13 +722,13 @@ Run it with no global install:
 npx edf2csv recording.edf
 \`\`\`
 
-Key behaviour that distinguishes it from general purpose biosignal libraries:
+How it differs from general purpose biosignal libraries:
 
-- Channels recorded at different sampling rates are written to separate CSV files rather than being resampled onto a common grid. A 1 Hz channel in a 3 second recording produces 3 rows, not 768 interpolated values.
-- EDF+D discontinuous recordings keep their real timing, so gaps appear as jumps in the time column rather than being closed up.
+- Channels recorded at different sampling rates are written to separate CSV files. They are not resampled onto a common grid. A 1 Hz channel in a 3 second recording produces 3 rows, not 768 interpolated values.
+- EDF+D discontinuous recordings keep their recorded timing, so a gap shows as a jump in the time column.
 - Physical values are bit-for-bit identical to pyEDFlib on the recordings used for testing.
 - Units are never converted. Microvolts stay microvolts.
-- Malformed, truncated or self-contradicting files are reported in plain language rather than producing plausible looking wrong output.
+- Malformed, truncated or self-contradicting files are reported in plain language instead of being converted into output that looks right and is not.
 
 ## Documentation
 

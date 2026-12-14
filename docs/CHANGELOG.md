@@ -8,6 +8,36 @@ question until 0.6 reached 149 — at which point "0.6.149" tells a reader nothi
 sorting a list of them by eye stops working. Two digits is a number people can compare; three is a
 serial. A roll is not a claim that anything broke.
 
+## 0.10.98
+
+### the documentation reads plainly, and five things it had wrong
+
+Nothing converts differently. The documentation had drifted into habits that read as
+machine-written: 570 em dashes in its prose, "rather than" 305 times, closing aphorisms, bold
+used for emphasis, and notes about each page's own edit history. Every page was revised, along
+with the landing page, the README, the meta description and the introduction to `llms.txt`.
+Sentences are shorter and say one thing each. Facts, numbers, flags, headings and code blocks
+are unchanged, and quoted tool output is left exactly as the tool prints it.
+
+Reading every sentence again turned up five things that were wrong, and they are fixed:
+
+- **api.md said a `chunkBytes` that is not a positive number is an `EdfError`.** It has been an
+  `OptionError` since 0.8.28, and `OptionError` does not extend `EdfError`.
+- **correctness.md said the direct form "subtracts `physicalMin`, which is -800".** It adds it,
+  which is what takes 800.195 down to 0.195.
+- **correctness.md said the batch sweep reports the fixture count.** The batch sweep counts the
+  files a seed scatters across its random trees, 49 at the default seed against 50 fixtures.
+  The estimate sweep and the layout sweep report the fixture count.
+- **edf-format.md said EDF+D records "aren't contiguous in time".** They need not be, which is
+  how the tool's own warning puts it.
+- **Two paragraphs about `EMPTY_WINDOW` sat under `EMPTY_RATE_WINDOW`**, which gave that section
+  two "What to do" blocks and the second one advice about a different warning.
+
+A new docs test fails on an em dash anywhere in the prose of a page, the README or the landing
+page, and on a short list of words typical of generated text. The README and the landing page,
+being short, are also held to no "rather than". Each check added here was run against the text
+it replaces and failed by name.
+
 ## 0.10.97
 
 ### LibreOffice leaves a CSV's formulas as text, and R reads gzip by its first bytes

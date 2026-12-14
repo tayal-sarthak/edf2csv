@@ -8,9 +8,9 @@ Convert an EDF, EDF+ or BDF recording to CSV with one command.
 npx edf2csv recording.edf
 ```
 
-You get a `recording_csv/` folder that opens in pandas, R, MATLAB or Excel. Nothing
-is uploaded, nothing is installed globally, and the recorded values aren't
-changed.
+You get a `recording_csv/` folder you can open in pandas, R, MATLAB or Excel. The
+file never leaves your machine and nothing is installed globally. The values are not
+resampled or filtered.
 
 Full documentation: **[edf2csv.vercel.app](https://edf2csv.vercel.app)**
 
@@ -78,10 +78,10 @@ npx edf2csv recording.edf --start 30m --duration 5m
   -V, --version          Version
 ```
 
-Exit codes: `0` success, `1` the file couldn't be read or written — or `--strict` was given and
-the recording raised a warning, in which case the output was still written — `2` the command
+Exit codes: `0` success; `1` the file couldn't be read or written, or `--strict` was given and
+the recording raised a warning (the output is still written in that case); `2` the command
 was wrong. An interrupted run exits 130 for Ctrl-C and 143 for SIGTERM, the codes a shell
-reports for the signal that stopped it.
+reports for those signals.
 
 ## What it doesn't change
 
@@ -91,13 +91,13 @@ own file (`signals_256hz.csv`, `signals_1hz.csv`). A 1 Hz channel recorded for t
 seconds gives you three rows.
 
 For comparison, `mne.io.read_raw_edf` expands those same three readings into 768
-interpolated values without warning. That suits MNE, which needs one uniform array
-for its analysis routines, but it isn't what a converter should do.
+interpolated values without a warning. MNE needs one uniform array for its analysis
+routines, so that is reasonable there. A converter should keep what was recorded.
 
 **Units.** Microvolts stay microvolts.
 
-**Gaps.** EDF+D recordings contain real breaks in time. They appear as a jump in
-`time_s` rather than being closed up.
+**Gaps.** EDF+D recordings can contain breaks in time. Each one shows as a jump in
+`time_s`.
 
 **Problems.** Truncated files, headers that contradict the data, duplicate channel
 names and calibration that can't be applied are all reported in plain language
@@ -107,8 +107,7 @@ before you rely on the output.
 
 Values are checked against [pyEDFlib](https://github.com/holgern/pyedflib), the Python
 binding around EDFlib, the C library behind EDFbrowser. Across the 75
-generated recordings, 16,943 sample values were bit-for-bit identical: not equal to within a
-tolerance, but the same 64 bits.
+generated recordings, all 16,943 sample values had the same 64 bits as pyEDFlib's.
 
 That check needs Python, so it is a separate command from the test suite. Most systems'
 own Python refuses a package installed into it (PEP 668), so the first line makes a private
@@ -124,27 +123,27 @@ npm run crossvalidate
 
 edf2csv converts. For neighbouring jobs, these tools are a better fit:
 
-- **Analysing the signal** — filtering, epoching, re-referencing, ICA, spectral
-  work: [MNE-Python](https://mne.tools).
-- **Reading EDF inside Python** — [pyEDFlib](https://github.com/holgern/pyedflib)
-  hands you arrays directly, with no CSV in between. edf2csv is checked against it.
-- **Writing EDF files** — edf2csv only reads them.
-- **Viewing a recording** — [EDFbrowser](https://www.teuniz.net/edfbrowser/) is a
-  purpose-built viewer.
-- **Long recordings you'll analyse repeatedly** — CSV roughly quadruples an EDF's
-  size and makes a poor archival format. Convert a window, or read the file directly.
+- To analyse the signal (filtering, epoching, re-referencing, ICA, spectral work),
+  use [MNE-Python](https://mne.tools).
+- To read EDF inside Python, [pyEDFlib](https://github.com/holgern/pyedflib) gives
+  you arrays directly, with no CSV in between. edf2csv is checked against it.
+- To write EDF files, use another tool. edf2csv only reads them.
+- To view a recording, use [EDFbrowser](https://www.teuniz.net/edfbrowser/).
+- For long recordings you will analyse repeatedly, read the EDF directly or convert
+  only a window. CSV is roughly four times the size of the EDF and a poor archival
+  format.
 
-edf2csv suits a spreadsheet destination, a colleague who doesn't use Python, a quick
-look at part of a recording, or a pipeline that speaks CSV.
+edf2csv is for getting a recording into a spreadsheet, to a colleague who doesn't use
+Python, or into a pipeline that reads CSV, and for a quick look at part of a recording.
 
 ## Reporting a vulnerability
 
 Privately, through GitHub's [security advisory
 form](https://github.com/tayal-sarthak/edf2csv/security/advisories/new). What is in scope, what
 isn't, and what to include are in
-[SECURITY.md](https://github.com/tayal-sarthak/edf2csv/blob/main/SECURITY.md). The short version:
-the surface is the parser and the files around it, since the tool makes no network calls and runs
-nothing out of the recordings it reads.
+[SECURITY.md](https://github.com/tayal-sarthak/edf2csv/blob/main/SECURITY.md). The attack
+surface is the parser and the files around it, since the tool makes no network calls and
+runs nothing out of the recordings it reads.
 
 ## Notes
 
@@ -152,5 +151,5 @@ Requires Node 20 or newer. No runtime dependencies, and none installed when you 
 
 Every release is described in the [changelog](https://github.com/tayal-sarthak/edf2csv/blob/main/docs/CHANGELOG.md).
 
-Reads EDF, EDF+ and BDF/BDF+ (BioSemi 24-bit). No filtering, no artifact removal, no
-AI, no network calls.
+Reads EDF, EDF+ and BDF/BDF+ (BioSemi 24-bit). It does not filter the signal, remove
+artifacts, use AI models or make network calls.

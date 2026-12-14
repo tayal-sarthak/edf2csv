@@ -1067,6 +1067,9 @@ describe('reading samples', () => {
         `chunkBytes: ${value}`,
       );
     }
+    // And the API reference, which went on calling it an `EdfError` after 0.8.28.
+    const api = (await readFile(new URL('../website/content/api.md', import.meta.url), 'utf8')).replace(/\s+/gu, ' ');
+    assert.doesNotMatch(api, /is an `EdfError` naming the option/u, 'api.md says a bad chunkBytes is an EdfError');
 
     /*
       And the bag the three arrive in, which nothing looked at. The default `= {}` covers

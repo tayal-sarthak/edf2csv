@@ -67,8 +67,8 @@ const INFO_HTML =
 const FILES = [
   {
     name: 'signals_100hz.csv',
-    title: 'One file per sampling rate',
-    body: 'The three channels recorded at 100 Hz share a time base, so they share a table. Column names are the labels the file itself uses, spaces and all.',
+    title: 'The 100 Hz channels',
+    body: 'The three 100 Hz channels share a time column, so they share a file. Each column is named with the label stored in the recording, spaces included.',
     sample: `time_s,EEG Fpz-Cz,EEG Pz-Oz,EOG horizontal
 0.000,0.061,0.061,0.061
 0.010,1.648,1.404,0.916`,
@@ -76,8 +76,8 @@ const FILES = [
   },
   {
     name: 'signals_10hz.csv',
-    title: 'The respiration channel, undisturbed',
-    body: 'Recorded at 10 Hz, so it gets ten rows a second and not one more. Its decimal precision is derived from its own calibration rather than borrowed from a neighbour.',
+    title: 'The 10 Hz respiration channel',
+    body: 'Ten rows per second, one for each recorded sample. The number of decimal places comes from this channel\'s own calibration.',
     sample: `time_s,Resp oro-nasal
 0.000,0.000244
 0.100,0.000733`,
@@ -85,8 +85,8 @@ const FILES = [
   },
   {
     name: 'signals_1hz.csv',
-    title: 'One reading per second, because that is what exists',
-    body: 'Eight hours of recording gives 28,800 rows here, against 2,880,000 in the 100 Hz table. Merging them would mean inventing 99 percent of this column.',
+    title: 'The 1 Hz temperature channel',
+    body: 'Eight hours of recording gives 28,800 rows here and 2,880,000 in the 100 Hz file. Putting this channel in the 100 Hz table would fill 99 percent of its cells with values that were never recorded.',
     sample: `time_s,Temp rectal
 0.000,37.00073
 1.000,37.00220`,
@@ -94,8 +94,8 @@ const FILES = [
   },
   {
     name: 'channels.csv',
-    title: 'Every channel, described',
-    body: 'Units, sampling rate, calibration range, transducer and prefiltering, plus which output file each channel landed in. Channels you did not select are listed too, marked as not converted.',
+    title: 'One row per channel',
+    body: 'Unit, sampling rate, calibration range, transducer, prefiltering and the output file each channel was written to. Channels you did not select are listed and marked as not converted.',
     sample: `column,signal_index,label,unit,sampling_rate_hz,...
 EEG Fpz-Cz,0,EEG Fpz-Cz,uV,100,100,-250,250,...
 Resp oro-nasal,3,Resp oro-nasal,V,10,10,-1,1,...`,
@@ -103,16 +103,16 @@ Resp oro-nasal,3,Resp oro-nasal,V,10,10,-1,1,...`,
   },
   {
     name: 'annotations.csv',
-    title: 'EDF+ events with their real timing',
-    body: 'Onset, duration and description. An annotation that carried no duration is written as empty rather than as zero, because those are different claims.',
+    title: 'EDF+ events',
+    body: 'Onset, duration and description for each event. An event recorded without a duration gets an empty cell, not a zero.',
     sample: `onset_s,duration_s,description,record_index
 0,1800,Sleep stage W,0`,
     lang: 'text',
   },
   {
     name: 'metadata.json',
-    title: 'What was converted, and from what',
-    body: 'Tool version, source file and size, the recording header, the exact window converted, and every warning raised but the one about files left over from an earlier run. Enough to reproduce the run later.',
+    title: 'A record of the conversion',
+    body: 'The tool version, the source file and its size, the recording header, the time window converted, and the warnings raised, except the one about files left over from an earlier run. You can reproduce the conversion from it later.',
     sample: `{
   "tool": { "name": "edf2csv", "version": "..." },
   "source": { "path": "...", "bytes": 19643392, "sha256": null },
@@ -129,10 +129,10 @@ Resp oro-nasal,3,Resp oro-nasal,V,10,10,-1,1,...`,
 ];
 
 const FACTS = [
-  { value: '16,943', label: 'sample values verified bit-for-bit identical to pyEDFlib' },
+  { value: '16,943', label: 'sample values checked against pyEDFlib and identical bit for bit' },
   { value: '1.4s', label: 'to turn a 40 MB recording into a 159 MB CSV' },
-  { value: '48 MB', label: 'heap cap the conversion still completes under' },
-  { value: '0', label: 'runtime dependencies, network calls, or telemetry' },
+  { value: '48 MB', label: 'heap limit a conversion completes under' },
+  { value: '0', label: 'runtime dependencies or network calls' },
 ];
 
 /*
@@ -324,12 +324,12 @@ export default function Landing() {
       <section className="section" id="inspect" aria-labelledby="inspect-title">
         <div className="shell">
           <h2 className="section__title" id="inspect-title">
-            See what is in the file before you write 108 MB of it
+            See what is in the file before writing 108 MB of it
           </h2>
           <p className="section__lede">
-            An eight hour sleep study at 100 Hz becomes three million rows. Run it with{' '}
-            <code translate="no" className="flag">--info</code> and the tool reads the header and a little of the
-            annotation channel, prints the channel table, estimates the output, and writes nothing.
+            An eight hour sleep study at 100 Hz becomes three million rows. With{' '}
+            <code translate="no" className="flag">--info</code>, edf2csv reads the header and part of the
+            annotation channel, prints the channel table and an estimate of the output, and writes no files.
           </p>
           <Code html={INFO_HTML} />
         </div>
@@ -338,12 +338,12 @@ export default function Landing() {
       <section className="section" id="rates" aria-labelledby="rates-title">
         <div className="shell">
           <h2 className="section__title" id="rates-title">
-            It will not invent samples that were never recorded
+            Each sampling rate gets its own file
           </h2>
           <p className="section__lede">
-            EDF files routinely mix rates: EEG at 100 Hz next to a thermistor at 1 Hz. One
-            wide table cannot hold both without making the slow channel up, so each rate
-            gets its own file instead.
+            EDF files often mix rates, such as EEG at 100 Hz next to a thermistor at 1 Hz. A
+            single table would need values for the slow channel at every 100 Hz timestamp, and
+            those values were never recorded. edf2csv writes one file per rate instead.
           </p>
           <Optional><RateComparison /></Optional>
         </div>
@@ -351,9 +351,9 @@ export default function Landing() {
 
       <section className="section" id="output" aria-labelledby="output-title">
         <div className="shell">
-          <h2 className="section__title" id="output-title">What lands on disk</h2>
+          <h2 className="section__title" id="output-title">What it writes</h2>
           <p className="section__lede">
-            A directory named after the recording. Pick a file to see what is inside it.
+            One directory, named after the recording. Select a file to see a sample of it.
           </p>
 
           <div className="panels">
@@ -409,8 +409,9 @@ export default function Landing() {
         <div className="shell">
           <h2 className="section__title" id="correctness-title">Checked against the reference reader</h2>
           <p className="section__lede">
-            Values are compared against pyEDFlib, the reader most of the field already
-            trusts. Not close to it. Identical to it, down to the last bit of the double.
+            On the test recordings, every value edf2csv computes is compared with what
+            pyEDFlib, a widely used Python reader for EDF, reads from the same file. They
+            match to the last bit of each 64-bit double.
           </p>
           <div className="facts">
             {FACTS.map((fact) => (
@@ -451,8 +452,8 @@ export default function Landing() {
                 </span>
               </div>
               <div className="doc-card__desc">
-                The entire documentation as one plain-text file, llms-full.txt, ready to
-                paste into a coding agent.
+                All of the documentation in one plain-text file, llms-full.txt, for pasting
+                into a coding agent.
               </div>
             </a>
           </div>

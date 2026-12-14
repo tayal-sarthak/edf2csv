@@ -854,6 +854,36 @@ describe('documentation and source agree on their lists', () => {
     );
   });
 
+  it('writes the site in plain prose, without the habits of generated text', async () => {
+    /*
+      Until 0.10.98 the site read as machine-written: 570 em dashes in its prose, "rather than"
+      305 times, aphorisms, and notes about each page's own edit history. The pages were
+      rewritten then. The em dash is the habit an edit brings back first and the easiest one to
+      check, so it is checked wherever a reader meets the prose. Code is exempt, because quoted
+      output is the tool's own text.
+    */
+    const prose = (text) => text.replace(/^\s*```[\s\S]*?^\s*```/gmu, '').replace(/`[^`\n]*`/gu, '');
+    const texts = [];
+    for (const name of (await readdir(path.join(ROOT, 'website/content'))).filter((n) => n.endsWith('.md'))) {
+      texts.push([`website/content/${name}`, prose(await read(`website/content/${name}`))]);
+    }
+    // The two front pages are short enough to hold to more: no "rather than" either.
+    const front = [
+      ['README.md', prose(await read('README.md'))],
+      // The landing page's copy and markup, without the comments addressed to whoever edits it.
+      ['Landing.jsx', (await read('website/src/components/Landing.jsx'))
+        .replace(/\/\*[\s\S]*?\*\//gu, '').replace(/^\s*\/\/.*$/gmu, '')],
+    ];
+    for (const [where, text] of [...texts, ...front]) {
+      assert.doesNotMatch(text, /—/u, `${where} has an em dash in its prose`);
+      const word = /\b(?:delve|seamless|leverag|robust|crucial|pivotal|tapestry|testament|showcas|in summary|worth noting)/iu.exec(text);
+      assert.ok(!word, `${where} says "${word?.[0]}"`);
+    }
+    for (const [where, text] of front) {
+      assert.doesNotMatch(text, /rather than/u, `${where} says "rather than"`);
+    }
+  });
+
   it('gives headers to files the site actually has, and redirects somewhere real', async () => {
     /*
       `vercel.json` is the other half of what gets served, and nothing read it. It names eight
@@ -3166,7 +3196,7 @@ ${script}`,
       to be files that exist and that the table accounts for, and it has to name as many as it
       says it does.
     */
-    const howMany = /almost all of it in (\w+) places:([\s\S]*?)—/u.exec(page);
+    const howMany = /almost all of it in (\w+) places:([\s\S]*?)\.\s/u.exec(page);
     assert.ok(howMany, 'the page no longer says where the time goes');
     const blamed = [...howMany[2].matchAll(/`([a-z-]+\.test\.js)`/gu)].map((m) => m[1]);
     const words = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
@@ -5622,6 +5652,8 @@ ${script}`,
       many files a seed happened to scatter across its random trees, which is not the
       fixture count and has no business being pinned to it.
     */
+    assert.doesNotMatch(page.replace(/\s+/gu, ' '), /estimate and batch sweeps report/u,
+      'the page says the batch sweep reports the fixture count');
     const pasted = /([\d,]+) conversions compared over ([\d,]+) recordings/u.exec(page);
     assert.ok(pasted, 'the page no longer shows the layout sweep output');
     assert.equal(
@@ -6070,6 +6102,9 @@ ${script}`,
         /spec(?:ification)?'s literal|spec-literal|specification writes (?:it|the same|as)|spec formula|specification's own arrangement/u,
         `${where} credits the direct form to the specification`);
     }
+    // The direct form adds physicalMin, -800 here; "subtracts `physicalMin`" would give 1600.
+    assert.doesNotMatch((await read('website/content/correctness.md')).replace(/\s+/gu, ' '),
+      /subtracts `physicalMin`, which is -800/u, 'correctness.md subtracts a negative physicalMin');
     const { EdfFile, makeScaler } = await import(path.join(ROOT, 'dist/index.js'));
     const file = await EdfFile.open(path.join(ROOT, 'test/fixtures/generated/quirky-labels.edf'));
     let naive;
@@ -9573,6 +9608,9 @@ ${script}`,
     let checked = 0;
     for (const section of sections) {
       const code = section.slice(0, section.indexOf('\n')).trim();
+      // And one piece of advice each: EMPTY_RATE_WINDOW once carried EMPTY_WINDOW's as a second.
+      assert.ok((section.match(/^\*\*What to do\.\*\*/gmu) ?? []).length <= 1,
+        `${code} has more than one "What to do"`);
       const claim = /This code covers (\w+) conditions/u.exec(section);
       if (!claim) continue;
       checked++;
@@ -10869,7 +10907,7 @@ ${script}`,
 
     const page = (await read('website/content/correctness.md')).replace(/\s+/gu, ' ');
     assert.match(page, /`hdiutil`, which only macOS has/u, 'the page does not say what it needs');
-    assert.match(page, /skips rather than pretends anywhere else — including in CI/u,
+    assert.match(page, /skipped everywhere else, including in CI/u,
       'the page does not say those tests are skipped where CI runs');
 
     /*

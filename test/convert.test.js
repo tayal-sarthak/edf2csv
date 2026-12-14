@@ -563,6 +563,10 @@ describe('column naming', () => {
     const marked = result.diagnostics.find((d) => d.code === 'DISCONTINUOUS' && /need not be contiguous in time/u.test(d.message));
     assert.ok(marked, JSON.stringify(result.diagnostics));
     assert.doesNotMatch(marked.hint, /gaps stay visible/u, marked.hint);
+    // The format page said EDF+D records "aren't contiguous"; like the warning, they need not be.
+    const format = await readFile(new URL('../website/content/edf-format.md', import.meta.url), 'utf8');
+    assert.doesNotMatch(format.replace(/\s+/gu, ' '), /aren't contiguous in time/u,
+      'edf-format.md says EDF+D records are never contiguous');
 
     // The claim it withdrew really is false here: the column runs straight from zero.
     const rows = (await readCsv(dir, 'signals.csv')).slice(1, 3).map((r) => r.split(',')[0]);
